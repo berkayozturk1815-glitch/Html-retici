@@ -166,6 +166,73 @@ const G={
 U[5].teach.push({h:'Türkçe karakterler için',p:'Türkçe harflerin (ğ, ü, ş, ı) bozulmaması için <b>head</b> içine <b>&lt;meta charset="utf-8"&gt;</b> yazılır, kapanış etiketi yoktur. Sayfanın dilini belirtmek için <b>html</b> etiketine <b>lang="tr"</b> eklenir.',c:'<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<title>Çalışma</title>\n</head>\n<body><p>Türkçe: ğüşiöç</p></body>\n</html>'});
 U[5].q.push({k:'mc',q:'Türkçe harflerin (ğ, ü, ş) düzgün görünmesi için head içine ne yazılır?',o:['<meta charset="utf-8">','<title>Türkçe</title>','<lang tr>'],a:0,e:'meta charset="utf-8", tarayıcıya yazı kodlamasını söyler; Türkçe harfler bozulmaz.'});
 G[6].g.push(['<meta>','Sayfa hakkında bilgi verir (kapanışsız)']);
+const T=(u,i)=>U[u-1].teach[i],Q=(u,o)=>U[u-1].q.push(o)-1,m=(q,o,a,e)=>({k:'mc',q,o,a,e});
+const STP={
+1:[
+{t:'HTML nedir?',teach:[T(1,0)],g:[['HTML','Web sayfalarının iskeleti'],['etiket','Tarayıcıya “bu şudur” diyen işaret']],tr:'<p>Merhaba dünya!</p>',q:[1,Q(1,m('Web sayfasında HTML ile neyi yaparız?',['Başlık ve yazıların yapısını','Bilgisayarın hızını','Telefonun şarjını'],0,'HTML sayfanın yapısını ve içeriğini kurar.'))]},
+{t:'Kod nasıl yazılır?',teach:[G[1].pre[0]],g:[['<','Etiketin başladığını gösterir'],['>','Etiketin bittiğini gösterir'],['/','Kapanış etiketinde kullanılır']],tr:'<p>Buraya kendi adını yaz</p>',q:[Q(1,m('Bir etiket hangi işaretle başlar?',['<','>','/'],0,'Etiketler < işaretiyle başlar, > ile biter.')),Q(1,m('Boşluklar ve yeni satırlar sayfanın görünüşünü değiştirir mi?',['Evet, çok','Hayır, sadece kodu okunaklı yapar'],1,'Fazladan boşluk ve satır sayfada görünmez, sadece kodu okunaklı yapar.'))]},
+{t:'Açılış ve kapanış',teach:[T(1,1)],g:[['<p>','Açılış etiketi'],['</p>','Kapanış etiketi'],['içerik','İkisinin arasındaki yazı']],tr:'<p>Bu bir paragraf.</p>',q:[0,2,3]},
+{t:'İlk paragrafın',teach:[{h:'Paragraf yazalım',p:'Paragraf etiketi <b>&lt;p&gt;</b> ile yazılır: önce açılış etiketi, sonra yazın, sonra kapanış etiketi.',c:'<p>Selam</p>'}],g:[['<p>…</p>','Paragraf, yani düz yazı']],tr:'<p>Buraya kendi adını yaz</p>',q:[4]}],
+2:[
+{t:'Başlıklar',teach:[T(2,0)],g:[['<h1> … <h6>','Başlıklar. h1 en büyük, h6 en küçüktür']],tr:'<h1>Başlığım</h1>\n<h2>Alt başlık</h2>',q:[0,2,3]},
+{t:'Kalın yazı',teach:[{h:'Kalın yazı',p:'<b>&lt;strong&gt;</b> etiketi içindeki yazıyı kalın yapar. Önemli kelimeler için kullanılır.',c:'<p>Bu <strong>önemli</strong> bir yazı.</p>'}],g:[['<strong>','Yazıyı kalın yapar']],tr:'<p>Bu yazıyı <strong>kalın</strong> yap!</p>',q:[1,4]},
+{t:'Eğik yazı',teach:[{h:'Eğik yazı',p:'<b>&lt;em&gt;</b> etiketi içindeki yazıyı eğik yapar. Vurgulamak için kullanılır.',c:'<p>Bu <em>kelime</em> eğik.</p>'}],g:[['<em>','Yazıyı eğik yapar']],tr:'<p>Bu <em>kelime</em> eğik</p>',q:[Q(2,m('Yazıyı eğik yapan etiket hangisi?',['<strong>','<em>','<h1>'],1,'em eğik yapar. strong ise kalın yapar.')),5]}],
+3:[
+{t:'Bağlantı etiketi',teach:[{h:'Bağlantı etiketi',p:'<b>&lt;a&gt;</b> etiketi tıklanabilir bağlantı yapar. Tıklanacak yazı etiketin içine yazılır.',c:'<a>Tıkla</a>'}],g:[['<a>','Bağlantı (anchor)']],tr:'<a href="https://example.com">Beni değiştir</a>',q:[Q(3,m('Tıklanabilir bağlantı hangi etiketle yapılır?',['<a>','<link>','<go>'],0,'Bağlantılar a (anchor) etiketiyle yapılır.'))]},
+{t:'Adres: href',teach:[T(3,0)],g:[['href','Gidilecek adres (özellik)']],tr:'<a href="https://example.com">Beni değiştir</a>',q:[0,2]},
+{t:'Tırnak kuralı',teach:[{h:'Değer tırnakta olur',p:'Özelliğin değeri her zaman tırnak içine yazılır: özellik="değer".',c:'<a href="https://example.com">Doğru yazım</a>'}],g:[['"…"','Özellik değeri tırnak içinde yazılır']],tr:'<a href="https://example.com">Doğru yazım</a>',q:[1,3,4]}],
+4:[
+{t:'Resim etiketi',teach:[{h:'Resim etiketi',p:'<b>&lt;img&gt;</b> etiketi resim gösterir. Kapanış etiketi <b>yoktur</b>.',c:'<img src="kedi.jpg" alt="Kedi">'}],g:[['<img>','Resim etiketi (kapanışsız)']],tr:'<img src="kedi.jpg" alt="Kedi resmi">',p:'Kodu değiştir, önizleme anında güncellenir. Elimizde kedi.jpg dosyası olmadığı için alt yazısı görünecek.',q:[0,3]},
+{t:'Adres: src',teach:[{h:'Resmin adresi',p:'<b>src</b> özelliği resim dosyasının adresidir.',c:'<img src="kedi.jpg">'}],g:[['src','Resim dosyasının adresi']],tr:'<img src="foto.png" alt="Fotoğraf">',q:[2,Q(4,m('src ne belirtir?',['Resmin dosya adresini','Resmin boyunu','Resmin rengini'],0,'src, resim dosyasının adresidir.'))]},
+{t:'Açıklama: alt',teach:[{h:'Açıklama metni',p:'<b>alt</b> özelliği, resim görünmezse çıkan açıklamadır. Ekran okuyucular da bunu okur.',c:'<img src="kedi.jpg" alt="Uyuyan kedi">'}],g:[['alt','Resim görünmezse çıkan açıklama']],tr:'<img src="kedi.jpg" alt="Kedi resmi">',q:[1,4]}],
+5:[
+{t:'Noktalı liste',teach:[{h:'Noktalı liste',p:'<b>&lt;ul&gt;</b> noktalı liste yapar. Her madde <b>&lt;li&gt;</b> ile yazılır.',c:'<ul>\n<li>Elma</li>\n<li>Armut</li>\n</ul>'}],g:[['<ul>','Noktalı liste'],['<li>','Liste maddesi']],tr:'<ul>\n<li>Elma</li>\n<li>Armut</li>\n</ul>',q:[1,3,4]},
+{t:'Numaralı liste',teach:[{h:'Numaralı liste',p:'<b>&lt;ol&gt;</b> numaralı liste yapar. Maddeler yine <b>&lt;li&gt;</b> ile yazılır.',c:'<ol>\n<li>Birinci</li>\n<li>İkinci</li>\n</ol>'}],g:[['<ol>','Numaralı liste']],tr:'<ol>\n<li>Birinci</li>\n<li>İkinci</li>\n</ol>',q:[0,2]}],
+6:[
+{t:'html, head ve body',teach:[T(6,0)],g:[['<html>','Sayfanın tamamını saran ana etiket'],['<head>','Sayfa hakkında bilgiler (görünmez)'],['<body>','Ekranda görünen her şey']],tr:'<html>\n<head><title>Sayfam</title></head>\n<body>\n<h1>Merhaba</h1>\n</body>\n</html>',q:[0,4]},
+{t:'Title ve DOCTYPE',teach:[T(6,1)],g:[['<title>','Tarayıcı sekmesindeki ad'],['<!DOCTYPE html>','Tarayıcıya “bu modern HTML” der']],tr:'<!DOCTYPE html>\n<html>\n<head><title>Adım</title></head>\n<body><p>İçerik</p></body>\n</html>',q:[1,2,3]},
+{t:'Türkçe karakterler',teach:[T(6,2)],g:[['<meta>','Sayfa hakkında bilgi verir (kapanışsız)'],['charset','Yazı kodlaması: utf-8']],tr:'<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<title>Çalışma</title>\n</head>\n<body><p>Türkçe: ğüşiöç</p></body>\n</html>',q:[5]}],
+7:[
+{t:'div ve span',teach:[T(7,0)],g:[['<div>','İçeriği kutu gibi gruplar'],['<span>','Yazının küçük bir parçasını işaretler']],tr:'<div>\n<p>Kutu içinde paragraf</p>\n</div>\n<p>Bu <span>kelime</span> işaretli</p>',q:[3,Q(7,m('div ile span arasındaki fark nedir?',['div alt satıra geçer, span geçmez','İkisi tamamen aynıdır','span kutu oluşturur'],0,'div blok bir kutudur ve alt satıra geçer, span satır içinde kalır.'))]},
+{t:'Satır sonu ve çizgi',teach:[T(7,1)],g:[['<br>','Satır sonu (kapanışsız)'],['<hr>','Yatay çizgi (kapanışsız)']],tr:'<p>Birinci satır<br>İkinci satır</p>\n<hr>\n<p>Çizgiden sonra</p>',q:[0,1,2,4]}],
+8:[
+{t:'Satır ve hücre',teach:[{h:'Tablo, satır, hücre',p:'<b>&lt;table&gt;</b> tabloyu başlatır, <b>&lt;tr&gt;</b> bir satır, <b>&lt;td&gt;</b> bir hücredir.',c:'<table border="1">\n<tr><td>Ali</td><td>12</td></tr>\n</table>'}],g:[['<table>','Tablonun tamamı'],['<tr>','Tablo satırı'],['<td>','Normal hücre']],tr:'<table border="1">\n<tr><td>Elma</td><td>10</td></tr>\n</table>',q:[0,2,3,4]},
+{t:'Başlık hücresi',teach:[T(8,0)],g:[['<th>','Başlık hücresi (kalın)']],tr:'<table border="1">\n<tr><th>Ürün</th><th>Fiyat</th></tr>\n<tr><td>Elma</td><td>10</td></tr>\n</table>',q:[1,Q(8,m('th ile yazılan hücre nasıl görünür?',['Kalın ve ortalı','Eğik','Görünmez'],0,'th başlık hücresidir, tarayıcı bunu varsayılan olarak kalın ve ortalı gösterir.'))]}],
+9:[
+{t:'Yazı kutusu',teach:[{h:'Yazı kutusu',p:'<b>&lt;input&gt;</b> kullanıcıdan bilgi alır. Kapanış etiketi yoktur.',c:'<input type="text" placeholder="Yaz...">'}],g:[['<input>','Bilgi giriş kutusu (kapanışsız)'],['placeholder','Kutuda silik görünen ipucu']],tr:'<input type="text" placeholder="Adın">',q:[0,3]},
+{t:'type ve label',teach:[{h:'Kutunun türü ve adı',p:'<b>type</b> kutunun türünü belirler (text, password…). <b>&lt;label&gt;</b> kutunun adını yazar.',c:'<label>Adın:</label>\n<input type="text">'}],g:[['type','Kutunun türü: text, password…'],['<label>','Kutunun adı']],tr:'<label>Adın:</label>\n<input type="text">',q:[1,2]},
+{t:'Düğme',teach:[{h:'Düğme',p:'<b>&lt;button&gt;</b> tıklanabilir bir düğme yapar. Yazı etiketin içine yazılır.',c:'<button>Gönder</button>'}],g:[['<button>','Tıklanabilir düğme']],tr:'<button>Tıkla</button>',q:[4,Q(9,m('Düğme hangi etiketle yapılır?',['<button>','<click>','<press>'],0,'Düğmeler button etiketiyle yapılır.'))]}],
+10:[
+{t:'style kalıbı',teach:[T(10,0)],g:[['style','Etikete stil verme özelliği'],['özellik: değer;','CSS yazım kalıbı']],tr:'<p style="color:red">Kırmızı yazı</p>',q:[1,3]},
+{t:'Renkler',teach:[{h:'Renkler',p:'<b>color</b> yazı rengi, <b>background-color</b> arka plan rengidir.',c:'<h1 style="color:white; background-color:teal">Renkli başlık</h1>'}],g:[['color','Yazı rengi'],['background-color','Arka plan rengi']],tr:'<h1 style="color:tomato">Renkli başlık</h1>',q:[0,2,4]},
+{t:'Yazı boyu',teach:[{h:'Yazı boyu',p:'<b>font-size</b> yazı boyunu belirler. Değerin sonuna birim yazılır: 24px gibi.',c:'<p style="font-size:28px">Büyük yazı</p>'}],g:[['font-size','Yazı boyu'],['px','Piksel birimi']],tr:'<p style="font-size:24px">Büyük yazı</p>',q:[Q(10,m('Yazı boyunu hangi özellik değiştirir?',['font-size','color','size'],0,'Yazı boyu font-size ile ayarlanır.')),Q(10,m('Hangisi doğru yazılmıştır?',['font-size: 24px;','font-size = 24px','font size 24px'],0,'Kalıp özellik: değer; şeklindedir, boyutlar birimle yazılır.'))]}]};
+U.forEach(u=>u.steps=STP[u.id]);
+const sDone=(id,i)=>S.done.includes(id)||!!(S.sd&&S.sd[id]&&S.sd[id].includes(i));
+const stepsDone=u=>u.steps.filter((_,i)=>sDone(u.id,i)).length;
+const ustar=u=>{const a=u.steps.map((_,i)=>S.stars&&S.stars[u.id+'.'+i]||0);return a.every(x=>x)?Math.min(...a):(S.stars&&S.stars[u.id])||0};
+const VER='2.0';
+const LOG=[
+{v:'2.0',t:'Bölümler artık adım adım',n:['Her bölüm küçük adımlara bölündü. Önce tek bir konuyu öğreniyorsun (örneğin sadece kalın yazıyı), sonra sıradaki konuya geçiyorsun.','Her adımın kendi anlatımı, “Şu şudur” kartı, deneme alanı ve soruları var.','Bir adımı bitirince sıradaki adım açılıyor. Her adım +10 XP bonus verir, tüm adımlar bitince bölüm tamamlanır ve +20 XP bonus kazanırsın.','Bir bölüme dokununca adım listesini görürsün. Eski ilerlemen korunur: tamamladığın bölümlerin adımları da tamam sayılır.','Yıldızlar artık adım başına veriliyor. Bölüm yıldızı, adımlarının en düşük yıldızıdır.','Yenilikler bölümü eklendi: yeni bir güncelleme geldiğinde burada açıklanır ve ana ekranda “Yeni” etiketi çıkar.']},
+{v:'1.1',t:'Hesap, ipucu ve tekrar',n:['Hesabına bağlı kayıt: giriş yaptıysan ilerlemen her cihazda seninle.','Akıllı ipucu: yazdığın koda bakıp sıradaki adımı kısa bir örnekle anlatır.','Yanlış yaptığın soru tekrar gelir. 3 denemede bilemezsen adımdan çıkarsın.','Tekrar modu ve yıldızlar eklendi.','Cevap kontrolü esnetildi: özellik sırası ve <br/> gibi yazımlar kabul edilir.']},
+{v:'1.0',t:'İlk sürüm',n:['10 bölüm: etiketlerden CSS’e giriş.','XP, level, seri ve sınırsız can.','Deneme Alanı: kendi sayfanı yaz, canlı önizle.']}];
+const updModal=()=>{const l=LOG[0];return `<div class="ov"><div><h1>🎉 Yeni güncelleme!</h1><p style="font-weight:800;margin:0">Sürüm ${l.v}: ${esc(l.t)}</p><ul style="padding-left:18px;margin:8px 0">${l.n.slice(0,3).map(x=>'<li style="margin:4px 0">'+esc(x)+'</li>').join('')}</ul><button class="btn" onclick="seen()">Tamam</button><button class="btn ghost" onclick="news()">Tüm yenilikler</button></div></div>`};
+function seen(){S.seen=VER;save();home()}
+function news(){
+  L=null;V='news';S.seen=VER;save();
+  $('#app').innerHTML=`<div class="top"><button class="x" aria-label="Geri" onclick="home()">←</button><b>🆕 Yenilikler</b><span class="pill">Sürüm ${VER}</span></div>`+LOG.map((l,i)=>`<div style="background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0"><b style="font-size:18px">Sürüm ${l.v}</b>${i?'':' <span style="background:var(--g);color:#fff;border-radius:8px;padding:1px 8px;font-size:12px">Güncel</span>'}<div style="color:var(--mut);font-weight:700;margin:2px 0 6px">${esc(l.t)}</div><ul style="padding-left:18px;margin:0">${l.n.map(x=>'<li style="margin:4px 0">'+esc(x)+'</li>').join('')}</ul></div>`).join('');
+}
+function exitL(){if(L&&!L.rev&&L.u&&L.u.id)openUnit(L.u.id);else home()}
+function openUnit(id){
+  L=null;V='unit';const u=U.find(x=>x.id==id);
+  const rows=u.steps.map((st,i)=>{const dn=sDone(id,i),lk=i>0&&!sDone(id,i-1),sr=S.stars&&S.stars[id+'.'+i];
+    return `<button class="unit ${dn?'done':''} ${lk?'lock':''}" ${lk?'disabled':`onclick="startStep(${id},${i})"`}><div class="ic">${lk?'🔒':dn?'✅':(i+1)}</div><div><b>Adım ${i+1}: ${esc(st.t)}</b><span>${lk?'Önceki adımı bitir':dn?'Tamamlandı'+(sr?' • '+'★'.repeat(sr):'')+' • Tekrar çalış':'Başla'}</span></div></button>`}).join('');
+  $('#app').innerHTML=`<div class="top"><button class="x" aria-label="Geri" onclick="home()">←</button><b>Bölüm ${id}</b><span class="pill">⭐ ${S.xp} XP</span></div><h1>${u.ic} ${u.t}</h1><p style="color:var(--mut);margin-top:0">${u.steps.length} adım · ${stepsDone(u)}/${u.steps.length} tamam. Her adımda tek bir konuyu öğreniyorsun.</p>${rows}`;
+}
+function startStep(id,si){
+  V='lesson';const u=U.find(x=>x.id==id),st=u.steps[si];
+  L={u,si,items:[{k:'g',g:st.g},...st.teach.map(t=>({k:'t',...t})),{k:'try',c:st.tr,p:st.p||'Kodu değiştir, altındaki önizleme anında güncellenir. Hata yapmak serbest!'},...st.q.map(i=>({...u.q[i],key:id+':'+i}))],i:0,hearts:3,xp:0,wrong:0,sel:null,val:'',res:null};
+  lesson();
+}
 const $=s=>document.querySelector(s);
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const norm=t=>t.toLowerCase().replace(/\s+/g,'').replace(/'/g,'"').replace(/\/>/g,'>');
@@ -198,7 +265,7 @@ function yes(){const f=CB;no();if(f)f()}
 function no(){CB=null;$('#dlg').innerHTML=''}
 function rename(){$('#dlg').innerHTML=`<div class="ov"><div><p style="font-size:17px">Adın ne?</p><input class="code" id="nm2" maxlength="20" value="${esc(S.name||'')}"><button class="btn" onclick="setName()">Kaydet</button><button class="btn ghost" onclick="no()">Vazgeç</button></div></div>`}
 function setName(){S.name=$('#nm2').value.trim().slice(0,20);save();no();home()}
-function resetAll(){const n=S.name,p=S.play,a=S.ac;S={xp:0,done:[],started:false,streak:0,last:'',name:n,play:p,pt:[],ac:a};save();home()}
+function resetAll(){const n=S.name,p=S.play,a=S.ac,sn=S.seen;S={xp:0,done:[],started:false,streak:0,last:'',name:n,play:p,pt:[],ac:a,seen:sn};save();home()}
 const acct=()=>'👤 <b>'+esc(S.name||'Misafir')+'</b> <button class="x" aria-label="Adı değiştir" style="font-size:14px" onclick="rename()">✏️</button> · '+(ST==='cloud'?'☁️ Hesabına kaydediliyor, her cihazda seninle':'💾 Bu cihazda kaydediliyor');
 const lvl=()=>Math.floor(S.xp/60)+1;
 const names=['Çaylak','Öğrenci','Kodlayıcı','Usta','Efsane'];
@@ -208,19 +275,13 @@ function home(){
   L=null;V='home';
   const un=U.map((u,i)=>{
     const dn=S.done.includes(u.id),lk=i>0&&!S.done.includes(U[i-1].id);
-    return `<button class="unit ${dn?'done':''} ${lk?'lock':''}" ${lk?'disabled':`onclick="start(${u.id})"`}><div class="ic">${lk?'🔒':dn?'⭐':u.ic}</div><div><b>Bölüm ${u.id}: ${u.t}</b><span>${lk?'Önceki bölümü bitir':u.d}${dn?' • Tekrar çalış':''}${S.stars&&S.stars[u.id]?' • '+'★'.repeat(S.stars[u.id]):''}</span></div></button>`}).join('');
+    return `<button class="unit ${dn?'done':''} ${lk?'lock':''}" ${lk?'disabled':`onclick="openUnit(${u.id})"`}><div class="ic">${lk?'🔒':dn?'⭐':u.ic}</div><div><b>Bölüm ${u.id}: ${u.t}</b><span>${lk?'Önceki bölümü bitir':u.d+' • '+stepsDone(u)+'/'+u.steps.length+' adım'}${dn?' • Tamamlandı':''}${ustar(u)?' • '+'★'.repeat(ustar(u)):''}</span></div></button>`}).join('');
   $('#app').innerHTML=`<div class="top"><span class="pill">🔥 ${S.streak}</span><span class="pill">⭐ ${S.xp} XP</span><span class="pill">Lv ${lvl()} · ${names[Math.min(lvl()-1,4)]}</span></div>
   <div class="bar"><i style="width:${(S.xp%60)/60*100}%"></i></div>
-  <h1>HTML Yolculuğun</h1><p style="margin:0 0 6px;font-size:14px;color:var(--mut)">${acct()}</p><p style="color:var(--mut);margin-top:0">Bölümleri sırayla bitir, XP kazan, level atla. ${S.done.length}/${U.length} bölüm tamam.</p><button class="btn ghost" onclick="play()">🧪 Deneme Alanı: kendi sayfanı yap</button>${S.done.length===U.length?`<div class="center" style="padding-top:10px"><div class="big">🏆</div><h1>Tüm bölümler tamam!</h1><p>Harikasın! İstersen bölümleri tekrar çalış ya da en baştan başla.</p><button class="btn red" onclick="ask('Tüm ilerleme (XP, level, bölümler) sıfırlanacak ve 1. bölümden başlayacaksın. Deneme Alanındaki kodun silinmez. Emin misin?',resetAll)">🔄 Baştan başla</button></div>`:''}${(S.miss||[]).length?`<button class="unit" onclick="startReview()"><div class="ic" style="background:var(--b)">🔁</div><div><b>Tekrar: zorlandığın sorular</b><span>${S.miss.length} soru seni bekliyor</span></div></button>`:''}${un}
-  ${S.started?'':`<div class="ov"><div><h1>Hoş geldin! 👋</h1><p>Adın ne?</p><input class="code" id="nm" maxlength="20" placeholder="Adın (isteğe bağlı)" value="${esc(S.name||'')}"><p>Seviyeni seç:</p><button class="btn" onclick="lv(0)">Sıfırdan başlıyorum</button><button class="btn ghost" onclick="lv(1)">HTML'i biraz biliyorum (1. bölümü atla)</button></div></div>`}`;
+  <h1>HTML Yolculuğun</h1><p style="margin:0 0 6px;font-size:14px;color:var(--mut)">${acct()}</p><p style="color:var(--mut);margin-top:0">Bölümleri sırayla bitir, XP kazan, level atla. ${S.done.length}/${U.length} bölüm tamam.</p><button class="btn ghost" onclick="play()">🧪 Deneme Alanı: kendi sayfanı yap</button><button class="btn ghost" style="margin-top:8px" onclick="news()">🆕 Yenilikler · Sürüm ${VER}${S.seen!==VER?' <span style="background:var(--r);color:#fff;border-radius:8px;padding:1px 7px;font-size:12px">Yeni</span>':''}</button>${S.done.length===U.length?`<div class="center" style="padding-top:10px"><div class="big">🏆</div><h1>Tüm bölümler tamam!</h1><p>Harikasın! İstersen bölümleri tekrar çalış ya da en baştan başla.</p><button class="btn red" onclick="ask('Tüm ilerleme (XP, level, bölümler) sıfırlanacak ve 1. bölümden başlayacaksın. Deneme Alanındaki kodun silinmez. Emin misin?',resetAll)">🔄 Baştan başla</button></div>`:''}${(S.miss||[]).length?`<button class="unit" onclick="startReview()"><div class="ic" style="background:var(--b)">🔁</div><div><b>Tekrar: zorlandığın sorular</b><span>${S.miss.length} soru seni bekliyor</span></div></button>`:''}${un}<p style="text-align:center;color:var(--mut);font-size:13px;margin-top:24px">HTML Duo · Sürüm ${VER}</p>
+  ${S.started&&S.seen!==VER?updModal():''}${S.started?'':`<div class="ov"><div><h1>Hoş geldin! 👋</h1><p>Adın ne?</p><input class="code" id="nm" maxlength="20" placeholder="Adın (isteğe bağlı)" value="${esc(S.name||'')}"><p>Seviyeni seç:</p><button class="btn" onclick="lv(0)">Sıfırdan başlıyorum</button><button class="btn ghost" onclick="lv(1)">HTML'i biraz biliyorum (1. bölümü atla)</button></div></div>`}`;
 }
-function lv(k){const nm=$('#nm');if(nm&&nm.value.trim())S.name=nm.value.trim().slice(0,20);S.started=true;if(k&&!S.done.includes(1))S.done.push(1);save();home()}
-function start(id){
-  V='lesson';
-  const u=U.find(x=>x.id==id);
-  L={u,items:[{k:'g',g:G[u.id].g},...(G[u.id].pre||[]).map(t=>({k:'t',...t})),...u.teach.map(t=>({k:'t',...t})),{k:'try',c:G[u.id].tr,p:G[u.id].p||'Kodu değiştir, altındaki önizleme anında güncellenir. Hata yapmak serbest!'},...u.q.map((q,i)=>({...q,key:u.id+':'+i}))],i:0,hearts:3,xp:0,wrong:0,sel:null,val:'',res:null};
-  lesson();
-}
+function lv(k){const nm=$('#nm');if(nm&&nm.value.trim())S.name=nm.value.trim().slice(0,20);S.started=true;S.seen=VER;if(k&&!S.done.includes(1))S.done.push(1);save();home()}
 function lesson(){
   const it=L.items[L.i],hs='♾️❤️';
   let body='',foot='';
@@ -243,7 +304,7 @@ function lesson(){
     if(!L.res)foot=`<button class="btn" id="chk" ${(it.k!=='type'?L.sel===null:!L.val.trim())?'disabled':''} onclick="check()">Kontrol Et</button>`;
     else foot=`<div class="fb">${L.res.ok?'✅ Doğru! +'+L.res.xp+' XP':'❌ Yanlış'}</div><p>${L.res.ok?esc(L.items[L.i].e||'Harika gidiyorsun.'):L.res.msg}</p><button class="btn ${L.res.ok?'':'red'}" onclick="next()">Devam</button>`;
   }
-  $('#app').innerHTML=`<div class="top"><button class="x" aria-label="Dersten çık" onclick="ask('Dersten çıkılsın mı? Bu dersteki ilerleme kaybolur.',home)">✕</button><div class="bar"><i style="width:${L.i/L.items.length*100}%"></i></div><span>${hs}</span></div>${body}<div class="foot ${L.res?(L.res.ok?'ok':'no'):''}"><div class="in">${foot}</div></div>`;
+  $('#app').innerHTML=`<div class="top"><button class="x" aria-label="Dersten çık" onclick="ask('Dersten çıkılsın mı? Bu adımdaki ilerleme kaybolur.',exitL)">✕</button><div class="bar"><i style="width:${L.i/L.items.length*100}%"></i></div><span>${hs}</span></div>${body}<div class="foot ${L.res?(L.res.ok?'ok':'no'):''}"><div class="in">${foot}</div></div>`;
   const inp=$('#inp');if(inp&&!L.res)inp.focus();
   if($('#ta'))pv();
 }
@@ -325,21 +386,26 @@ function next(){
 }
 function fail(){
   const q=L.failQ,id=L.u.id,rv=L.rev,ans=q?(q.k!=='type'?q.o[q.a]:q.a[0]):'';
-  $('#app').innerHTML=`<div class="center"><div class="big">📖</div><h1>Bu bölümü tekrar edelim</h1><p>Bu soruda 3 denemede doğru yapamadın, sorun değil! Konuyu bir kez daha okuyup yeniden dene.</p>${q?`<p>Takıldığın sorunun doğru cevabı: <code>${esc(ans)}</code></p>`:''}<button class="btn" onclick="${rv?'startReview()':`start(${id})`}">Bölümü baştan başlat</button><br><button class="btn ghost" onclick="home()">Ana sayfa</button></div>`;
+  $('#app').innerHTML=`<div class="center"><div class="big">📖</div><h1>Bu adımı tekrar edelim</h1><p>Bu soruda 3 denemede doğru yapamadın, sorun değil! Konuyu bir kez daha okuyup yeniden dene.</p>${q?`<p>Takıldığın sorunun doğru cevabı: <code>${esc(ans)}</code></p>`:''}<button class="btn" onclick="${rv?'startReview()':`startStep(${id},${L.si})`}">Adımı baştan başlat</button><br><button class="btn ghost" onclick="${rv?'home()':`openUnit(${id})`}">${rv?'Ana sayfa':'Bölüm adımları'}</button></div>`;
 }
 function finish(){
   if(L.rev){S.xp+=L.xp+10;save();$('#app').innerHTML=`<div class="center"><div class="big">🔁</div><h1>Tekrar bitti!</h1><p style="font-size:18px">⭐ +${L.xp+10} XP<br>Kalan zor soru: ${(S.miss||[]).length}</p><button class="btn" onclick="home()">Ana sayfa</button></div>`;return}
-  const u=L.u,old=lvl(),bonus=20,first=!S.done.includes(u.id);
-  S.xp+=L.xp+bonus;if(first)S.done.push(u.id);const st=L.wrong===0?3:L.wrong<=2?2:1;S.stars=S.stars||{};S.stars[u.id]=Math.max(S.stars[u.id]||0,st);
+  const u=L.u,si=L.si,old=lvl(),key=u.id+'.'+si,first=!sDone(u.id,si),bonus=first?10:0;
+  S.sd=S.sd||{};S.sd[u.id]=S.sd[u.id]||[];
+  S.xp+=L.xp+bonus;if(first&&!S.sd[u.id].includes(si))S.sd[u.id].push(si);
+  const st=L.wrong===0?3:L.wrong<=2?2:1;S.stars=S.stars||{};S.stars[key]=Math.max(S.stars[key]||0,st);
+  let unitNew=false;
+  if(!S.done.includes(u.id)&&u.steps.every((_,i)=>S.sd[u.id].includes(i))){S.done.push(u.id);S.xp+=20;unitNew=true}
   const t=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();
   if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t}
   save();
-  const up=lvl()>old,nu=U[U.findIndex(x=>x.id===u.id)+1];
-  $('#app').innerHTML=`<div class="center"><div class="big">🎉</div><h1>Bölüm tamam!</h1>
-  <p style="font-size:34px;margin:0">${'★'.repeat(st)}${'☆'.repeat(3-st)}</p><p style="font-size:18px">⭐ +${L.xp+bonus} XP (${bonus} bonus)<br>❌ ${L.wrong} hata<br>${L.wrong===0?'Kusursuz! 💯':'Hatalarından öğrendin 👏'}</p>
+  const up=lvl()>old,nu=U[U.findIndex(x=>x.id===u.id)+1],more=si<u.steps.length-1,tot=L.xp+bonus+(unitNew?20:0);
+  const main=more?`<button class="btn" onclick="startStep(${u.id},${si+1})">Sonraki adım</button>`:(unitNew&&nu?`<button class="btn" onclick="openUnit(${nu.id})">Sonraki bölüm</button>`:`<button class="btn" onclick="openUnit(${u.id})">Bölüm adımları</button>`);
+  $('#app').innerHTML=`<div class="center"><div class="big">${unitNew?'🎉':'✅'}</div><h1>${unitNew?'Bölüm tamam!':'Adım tamam!'}</h1><p style="color:var(--mut);margin:0">${esc(u.t)} · Adım ${si+1}/${u.steps.length}</p>
+  <p style="font-size:34px;margin:0">${'★'.repeat(st)}${'☆'.repeat(3-st)}</p><p style="font-size:18px">⭐ +${tot} XP${bonus||unitNew?' (bonus dahil)':''}<br>❌ ${L.wrong} hata<br>${L.wrong===0?'Kusursuz! 💯':'Hatalarından öğrendin 👏'}</p>
   ${up?`<p style="font-size:20px;font-weight:800;color:var(--b)">🆙 Level ${lvl()}: ${names[Math.min(lvl()-1,4)]}!</p>`:''}
-  ${nu&&first?`<p>🔓 Yeni bölüm açıldı: <b>${nu.t}</b></p>`:''}
-  <button class="btn" onclick="${nu?`start(${nu.id})`:'home()'}">${nu?'Sonraki bölüm':'Ana sayfa'}</button><br><button class="btn ghost" onclick="home()">Ana sayfa</button></div>`;
+  ${unitNew&&nu?`<p>🔓 Yeni bölüm açıldı: <b>${esc(nu.t)}</b></p>`:''}
+  ${main}<br>${more?`<button class="btn ghost" onclick="openUnit(${u.id})">Bölüm adımları</button><br>`:''}<button class="btn ghost" onclick="home()">Ana sayfa</button></div>`;
 }
 const SN=[[1,'<p>','<p>Yazı</p>'],[2,'<h1>','<h1>Başlık</h1>'],[2,'<strong>','<strong>kalın</strong>'],[2,'<em>','<em>eğik</em>'],[3,'<a>','<a href="https://example.com">Bağlantı</a>'],[4,'<img>','<img src="kedi.jpg" alt="Açıklama">'],[5,'<ul>','<ul>\n<li>Madde</li>\n</ul>'],[5,'<ol>','<ol>\n<li>Madde</li>\n</ol>'],[6,'<title>','<title>Sayfa adı</title>'],[7,'<div>','<div>\n<p>Grup</p>\n</div>'],[8,'<table>','<table border=\"1\">\n<tr><th>Ad</th><th>Yaş</th></tr>\n<tr><td>Ali</td><td>12</td></tr>\n</table>'],[9,'<input>','<input type=\"text\" placeholder=\"Adın\">'],[9,'<button>','<button>Gönder</button>'],[10,'style','<p style=\"color:blue\">Mavi yazı</p>']];
 const TPL={'Boş sayfa':'','Kişisel sayfa':'<h1>Merhaba, ben ...</h1>\n<p>Kendimi tanıtan <strong>kısa</strong> bir yazı.</p>\n<h2>Hobilerim</h2>\n<ul>\n<li>Kitap okumak</li>\n<li>Kod yazmak</li>\n<li>Yürüyüş</li>\n</ul>','Bağlantı sayfası':'<h1>Favori Sitelerim</h1>\n<ol>\n<li><a href="https://wikipedia.org">Vikipedi</a></li>\n<li><a href="https://example.com">Örnek site</a></li>\n</ol>'};
