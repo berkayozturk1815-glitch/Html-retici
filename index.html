@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HTML Duo – HTML Öğren</title>
+<meta name="claude:search" content="Türkçe, Duolingo tarzı interaktif HTML öğrenme sitesi. 10 bölümde etiketleri, bağlantıları, tabloları, formları ve CSS temellerini kısa anlatımlar, testler, kod yazma görevleri, XP ve level ile öğretir. Kendi sayfanı denemek için canlı kod alanı (Deneme Alanı) içerir. Benzerleri: kodlama dersi, HTML kursu, öğrenme oyunu.">
 <style>
 :root{--bg:#fff;--fg:#3c3c3c;--mut:#777;--card:#f7f7f7;--bd:#e5e5e5;--g:#58cc02;--gd:#58a700;--r:#ff4b4b;--rd:#ea2b2b;--b:#1cb0f6;--y:#ffc800;--gbg:#d7ffb8;--rbg:#ffdfe0;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -12,7 +13,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-#app{max-width:560px;margin:0 auto;padding:16px 16px 120px}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 260px}
 .top{display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:8px}
 .pill{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:4px 10px}
 .bar{height:14px;background:var(--bd);border-radius:9px;overflow:hidden;flex:1}
@@ -162,6 +163,9 @@ const G={
  tr:'<label>Adın:</label>\n<input type="text" placeholder="Yaz...">\n<button>Gönder</button>'},
 10:{g:[['style','Etikete doğrudan stil verme özelliği'],['color','Yazı rengi'],['background-color','Arka plan rengi'],['font-size','Yazı boyu']],
  tr:'<h1 style="color:tomato">Renkli başlık</h1>\n<p style="font-size:24px">Büyük yazı</p>'}};
+U[5].teach.push({h:'Türkçe karakterler için',p:'Türkçe harflerin (ğ, ü, ş, ı) bozulmaması için <b>head</b> içine <b>&lt;meta charset="utf-8"&gt;</b> yazılır, kapanış etiketi yoktur. Sayfanın dilini belirtmek için <b>html</b> etiketine <b>lang="tr"</b> eklenir.',c:'<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<title>Çalışma</title>\n</head>\n<body><p>Türkçe: ğüşiöç</p></body>\n</html>'});
+U[5].q.push({k:'mc',q:'Türkçe harflerin (ğ, ü, ş) düzgün görünmesi için head içine ne yazılır?',o:['<meta charset="utf-8">','<title>Türkçe</title>','<lang tr>'],a:0,e:'meta charset="utf-8", tarayıcıya yazı kodlamasını söyler; Türkçe harfler bozulmaz.'});
+G[6].g.push(['<meta>','Sayfa hakkında bilgi verir (kapanışsız)']);
 const $=s=>document.querySelector(s);
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const norm=t=>t.toLowerCase().replace(/\s+/g,'').replace(/'/g,'"').replace(/\/>/g,'>');
@@ -184,13 +188,18 @@ async function initCloud(){
   }catch(e){DB=null;ST='local'}
 }
 window.addEventListener('error',()=>{try{$('#dlg').innerHTML=`<div class="ov"><div><p style="font-size:17px">Bir şey ters gitti 😕 İlerlemen kaydedildi.</p><button class="btn" onclick="no();home()">Ana sayfaya dön</button></div></div>`}catch(x){}});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!L||$('#dlg .ov'))return;
+  const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='BUTTON')return;
+  const b=document.querySelector('.foot .btn:not([disabled])');if(b)b.click();
+});
 function ask(m,f){CB=f;$('#dlg').innerHTML=`<div class="ov"><div><p style="font-size:17px">${m}</p><button class="btn red" onclick="yes()">Evet</button><button class="btn ghost" onclick="no()">Vazgeç</button></div></div>`}
 function yes(){const f=CB;no();if(f)f()}
 function no(){CB=null;$('#dlg').innerHTML=''}
 function rename(){$('#dlg').innerHTML=`<div class="ov"><div><p style="font-size:17px">Adın ne?</p><input class="code" id="nm2" maxlength="20" value="${esc(S.name||'')}"><button class="btn" onclick="setName()">Kaydet</button><button class="btn ghost" onclick="no()">Vazgeç</button></div></div>`}
 function setName(){S.name=$('#nm2').value.trim().slice(0,20);save();no();home()}
 function resetAll(){const n=S.name,p=S.play,a=S.ac;S={xp:0,done:[],started:false,streak:0,last:'',name:n,play:p,pt:[],ac:a};save();home()}
-const acct=()=>'👤 <b>'+esc(S.name||'Misafir')+'</b> <button class="x" style="font-size:14px" onclick="rename()">✏️</button> · '+(ST==='cloud'?'☁️ Hesabına kaydediliyor, her cihazda seninle':'💾 Bu cihazda kaydediliyor');
+const acct=()=>'👤 <b>'+esc(S.name||'Misafir')+'</b> <button class="x" aria-label="Adı değiştir" style="font-size:14px" onclick="rename()">✏️</button> · '+(ST==='cloud'?'☁️ Hesabına kaydediliyor, her cihazda seninle':'💾 Bu cihazda kaydediliyor');
 const lvl=()=>Math.floor(S.xp/60)+1;
 const names=['Çaylak','Öğrenci','Kodlayıcı','Usta','Efsane'];
 let L=null;
@@ -234,7 +243,7 @@ function lesson(){
     if(!L.res)foot=`<button class="btn" id="chk" ${(it.k!=='type'?L.sel===null:!L.val.trim())?'disabled':''} onclick="check()">Kontrol Et</button>`;
     else foot=`<div class="fb">${L.res.ok?'✅ Doğru! +'+L.res.xp+' XP':'❌ Yanlış'}</div><p>${L.res.ok?esc(L.items[L.i].e||'Harika gidiyorsun.'):L.res.msg}</p><button class="btn ${L.res.ok?'':'red'}" onclick="next()">Devam</button>`;
   }
-  $('#app').innerHTML=`<div class="top"><button class="x" onclick="ask('Dersten çıkılsın mı? Bu dersteki ilerleme kaybolur.',home)">✕</button><div class="bar"><i style="width:${L.i/L.items.length*100}%"></i></div><span>${hs}</span></div>${body}<div class="foot ${L.res?(L.res.ok?'ok':'no'):''}"><div class="in">${foot}</div></div>`;
+  $('#app').innerHTML=`<div class="top"><button class="x" aria-label="Dersten çık" onclick="ask('Dersten çıkılsın mı? Bu dersteki ilerleme kaybolur.',home)">✕</button><div class="bar"><i style="width:${L.i/L.items.length*100}%"></i></div><span>${hs}</span></div>${body}<div class="foot ${L.res?(L.res.ok?'ok':'no'):''}"><div class="in">${foot}</div></div>`;
   const inp=$('#inp');if(inp&&!L.res)inp.focus();
   if($('#ta'))pv();
 }
@@ -249,7 +258,7 @@ function diag(it,v){
 }
 function check(){
   const it=L.items[L.i];
-  const ok=it.k!=='type'?L.sel===it.a:it.a.some(a=>norm(a)===norm(L.val));
+  const ok=it.k!=='type'?L.sel===it.a:it.a.some(a=>same(a,L.val));
   if(ok){const x=(it.retry||L.hu)?5:10;L.xp+=x;L.res={ok,xp:x};if(!it.retry&&S.miss)S.miss=S.miss.filter(k=>k!==it.key)}
   else{L.wrong++;S.miss=S.miss||[];if(it.key&&!S.miss.includes(it.key))S.miss.push(it.key);const n=(it.n||0)+1;
     if(n>=3){L.fail=true;L.failQ=it}
@@ -259,6 +268,9 @@ function check(){
   save();lesson();
 }
 function half(a){const t=a.match(/<[^>]*>|[^<]+/g)||[a];return t.length>=2?t.slice(0,Math.ceil(t.length/2)).join('')+' …':a.slice(0,Math.ceil(a.length/2))+' …'}
+const tagBag=t=>(t.match(/<\/?[a-zA-Z][a-zA-Z0-9]*/g)||[]).map(x=>x.toLowerCase()).sort().join(',');
+function canon(str){const b=new DOMParser().parseFromString(str,'text/html').body;const f=n=>n.nodeType===3?n.textContent.replace(/\s+/g,' ').trim().toLowerCase():n.nodeType===1?'<'+n.tagName.toLowerCase()+[...n.attributes].map(a=>a.name+'='+a.value.toLowerCase().replace(/\s*([:;])\s*/g,'$1').replace(/;$/,'')).sort().join(' ')+'>'+[...n.childNodes].map(f).join('')+'</>':'';return [...b.childNodes].map(f).join('')}
+function same(a,v){if(norm(a)===norm(v))return true;try{return tagBag(a)===tagBag(v)&&canon(a)===canon(v)}catch(e){return false}}
 function smart(a,v){const toks=a.match(/<[^>]*>|[^<]+/g)||[a];let u=norm(v),i=0;for(;i<toks.length;i++){const t=norm(toks[i]);if(u.startsWith(t))u=u.slice(t.length);else break}return{toks,i,u}}
 const nm=t=>t.replace(/^<\/?([a-zA-Z0-9]+)[\s\S]*$/,'$1');
 const attrs=t=>[...t.matchAll(/\s([a-zA-Z-]+)=/g)].map(m=>m[1]);
@@ -333,7 +345,7 @@ const SN=[[1,'<p>','<p>Yazı</p>'],[2,'<h1>','<h1>Başlık</h1>'],[2,'<strong>',
 const TPL={'Boş sayfa':'','Kişisel sayfa':'<h1>Merhaba, ben ...</h1>\n<p>Kendimi tanıtan <strong>kısa</strong> bir yazı.</p>\n<h2>Hobilerim</h2>\n<ul>\n<li>Kitap okumak</li>\n<li>Kod yazmak</li>\n<li>Yürüyüş</li>\n</ul>','Bağlantı sayfası':'<h1>Favori Sitelerim</h1>\n<ol>\n<li><a href="https://wikipedia.org">Vikipedi</a></li>\n<li><a href="https://example.com">Örnek site</a></li>\n</ol>'};
 const TN=Object.keys(TPL);
 const TK=[['Bir <h1> başlık ve bir <p> paragraf yaz',d=>d.querySelector('h1')&&d.querySelector('p')],['Kalın (<strong>) ve eğik (<em>) yazı kullan',d=>d.querySelector('strong')&&d.querySelector('em')],['Bir bağlantı ekle (<a href="…">)',d=>d.querySelector('a[href]')],['Bir resim ekle (src ve alt ile)',d=>d.querySelector('img[src][alt]')],['En az 3 maddelik liste yap',d=>d.querySelectorAll('li').length>=3],['Bir tablo yap (th ve td ile)',d=>d.querySelector('table th')&&d.querySelector('table td')],['Bir input ve bir button ekle',d=>d.querySelector('input')&&d.querySelector('button')],['Bir yazıya style ile renk ver',d=>d.querySelector('[style*="color"]')]];
-const VOID=['img','br','hr','input','meta','link'],KN=['p','h1','h2','h3','h4','h5','h6','strong','em','a','img','ul','ol','li','br','hr','div','span','b','i','u','table','tr','td','th','html','head','body','title','style','section','header','footer','nav','button','input','form','label','meta','link','thead','tbody','textarea','select','option'];
+const VOID=['img','br','hr','input','meta','link','source','wbr','col','area','base','embed','track'],KN=['p','h1','h2','h3','h4','h5','h6','strong','em','a','img','ul','ol','li','br','hr','div','span','b','i','u','s','table','tr','td','th','thead','tbody','tfoot','caption','html','head','body','title','style','script','noscript','section','header','footer','nav','main','aside','article','figure','figcaption','button','input','form','label','textarea','select','option','meta','link','code','pre','small','mark','blockquote','abbr','sub','sup','dl','dt','dd','video','audio','source','canvas','svg','iframe','details','summary','time','address','cite','q','kbd','del','ins','center'];
 let U2=[];
 const pb=(l,f,id)=>`<button class="pill" ${id?`id="${id}"`:''} style="cursor:pointer;margin:3px;color:var(--fg);font:inherit;font-weight:700" onclick="${f}">${l}</button>`;
 function lint(c){
@@ -359,7 +371,7 @@ function lint(c){
 function play(){
   L=null;V='play';U2=[];if(!S.pt)S.pt=[];
   if(S.play==null)S.play=TPL['Kişisel sayfa'];
-  $('#app').innerHTML=`<div class="top"><button class="x" onclick="home()">←</button><b>🧪 Deneme Alanı</b><span class="pill">⭐ ${S.xp} XP</span></div>
+  $('#app').innerHTML=`<div class="top"><button class="x" aria-label="Geri" onclick="home()">←</button><b>🧪 Deneme Alanı</b><span class="pill">⭐ ${S.xp} XP</span></div>
   <p style="color:var(--mut);margin-top:0">Öğrendiklerini burada dene. Kodun otomatik kaydedilir. Şablon seç ya da etiket ekle; kilitli etiketler o bölümü bitirince açılır.</p>
   <div><b>Şablonlar:</b>${TN.map((n,i)=>pb(n,`tpl(${i})`)).join('')}</div>
   <div><b>Etiketler:</b>${SN.map((s,i)=>{const ok=s[0]==1||S.done.includes(s[0]);return ok?pb(esc(s[1]),`ins(${i})`):`<button class="pill" disabled style="margin:3px;opacity:.4;font:inherit;font-weight:700;color:var(--fg)">🔒 ${esc(s[1])}</button>`}).join('')}</div>
